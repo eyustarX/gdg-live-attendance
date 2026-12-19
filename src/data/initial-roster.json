@@ -1,0 +1,1610 @@
+{
+  "topics": [
+    {
+      "week": 1,
+      "topic": "Introduction & Git Setup"
+    },
+    {
+      "week": 2,
+      "topic": "HTML Fundamentals"
+    },
+    {
+      "week": 3,
+      "topic": "Semantic HTML & Forms"
+    },
+    {
+      "week": 4,
+      "topic": "CSS Foundations"
+    },
+    {
+      "week": 5,
+      "topic": "Modern CSS Layout"
+    },
+    {
+      "week": 6,
+      "topic": "Responsive Web Design"
+    },
+    {
+      "week": 7,
+      "topic": "JavaScript Fundamentals"
+    },
+    {
+      "week": 8,
+      "topic": "Functions, Arrays & Objects"
+    },
+    {
+      "week": 9,
+      "topic": "DOM Manipulation & Events"
+    },
+    {
+      "week": 10,
+      "topic": "Fetch API, JSON & Storage"
+    },
+    {
+      "week": 11,
+      "topic": "Capstone Submission & Demo"
+    }
+  ],
+  "students": [
+    {
+      "fullName": "Abdi Abanaim",
+      "studentId": "RR0003/17",
+      "studentIdNorm": "rr000317",
+      "groupNum": 1,
+      "sheetRow": 9,
+      "telegram": "@MrHope8",
+      "phone": "0996282162",
+      "w1Present": false
+    },
+    {
+      "fullName": "Abebe Abera",
+      "studentId": "ETS0030/18",
+      "studentIdNorm": "ets003018",
+      "groupNum": 1,
+      "sheetRow": 10,
+      "telegram": "@ab_27m",
+      "phone": "0908290409",
+      "w1Present": false
+    },
+    {
+      "fullName": "Abel Ansa Argaw",
+      "studentId": "ETS0034/18",
+      "studentIdNorm": "ets003418",
+      "groupNum": 1,
+      "sheetRow": 11,
+      "telegram": "@Beee2406",
+      "phone": "0973042159",
+      "w1Present": false
+    },
+    {
+      "fullName": "Abenezer Biruk Miriye",
+      "studentId": "ETS0056/18",
+      "studentIdNorm": "ets005618",
+      "groupNum": 1,
+      "sheetRow": 12,
+      "telegram": "@G_paradise357",
+      "phone": "0946809658",
+      "w1Present": true
+    },
+    {
+      "fullName": "Abenezer Demeke Gelane",
+      "studentId": "ETS0057/19",
+      "studentIdNorm": "ets005719",
+      "groupNum": 1,
+      "sheetRow": 13,
+      "telegram": "@anoflus",
+      "phone": "0975190152",
+      "w1Present": true
+    },
+    {
+      "fullName": "Abiy",
+      "studentId": "ETS0074/18",
+      "studentIdNorm": "ets007418",
+      "groupNum": 1,
+      "sheetRow": 14,
+      "telegram": "@obama_99",
+      "phone": "0946594072",
+      "w1Present": true
+    },
+    {
+      "fullName": "Abraham Asfaw",
+      "studentId": "ETS0076/18",
+      "studentIdNorm": "ets007618",
+      "groupNum": 1,
+      "sheetRow": 15,
+      "telegram": "@jaguaraboy",
+      "phone": "0907803148",
+      "w1Present": true
+    },
+    {
+      "fullName": "Abubeker Kalid Kedir",
+      "studentId": "ETS0085/18",
+      "studentIdNorm": "ets008518",
+      "groupNum": 1,
+      "sheetRow": 16,
+      "telegram": "@Itsbekri",
+      "phone": "0945028647",
+      "w1Present": true
+    },
+    {
+      "fullName": "Alemeyo Abebe",
+      "studentId": "RU0194/17",
+      "studentIdNorm": "ru019417",
+      "groupNum": 1,
+      "sheetRow": 17,
+      "telegram": "@ChoosePlaceYourWars",
+      "phone": "0908068400",
+      "w1Present": false
+    },
+    {
+      "fullName": "Ali Gimour Hummed",
+      "studentId": "ETS0134/18",
+      "studentIdNorm": "ets013418",
+      "groupNum": 1,
+      "sheetRow": 18,
+      "telegram": "@Atlasagh",
+      "phone": "0902819537",
+      "w1Present": true
+    },
+    {
+      "fullName": "Ali Mohamud Abdullahi",
+      "studentId": "ETS0135/18",
+      "studentIdNorm": "ets013518",
+      "groupNum": 1,
+      "sheetRow": 19,
+      "telegram": "@ali_mohamud",
+      "phone": "0933618803",
+      "w1Present": false
+    },
+    {
+      "fullName": "Amanuel Getachew Worabo",
+      "studentId": "ETS0147/18",
+      "studentIdNorm": "ets014718",
+      "groupNum": 1,
+      "sheetRow": 20,
+      "telegram": "@agw1234",
+      "phone": "0940984173",
+      "w1Present": false
+    },
+    {
+      "fullName": "Anatoli Dereje",
+      "studentId": "ETS0178/18",
+      "studentIdNorm": "ets017818",
+      "groupNum": 1,
+      "sheetRow": 21,
+      "telegram": "@kull98",
+      "phone": "0992112424",
+      "w1Present": true
+    },
+    {
+      "fullName": "Anwar Abdela",
+      "studentId": "ETS018518",
+      "studentIdNorm": "ets018518",
+      "groupNum": 1,
+      "sheetRow": 22,
+      "telegram": "@Athion2311",
+      "phone": "0923111136",
+      "w1Present": true
+    },
+    {
+      "fullName": "Areyam Kalayu",
+      "studentId": "ETS0191/18",
+      "studentIdNorm": "ets019118",
+      "groupNum": 1,
+      "sheetRow": 23,
+      "telegram": "@gual_kalayu",
+      "phone": "0914882328",
+      "w1Present": true
+    },
+    {
+      "fullName": "Arsema Alemu Ararsa",
+      "studentId": "ETS0196/18",
+      "studentIdNorm": "ets019618",
+      "groupNum": 1,
+      "sheetRow": 24,
+      "telegram": "@TETH_AMEN",
+      "phone": "0974379930",
+      "w1Present": false
+    },
+    {
+      "fullName": "Arsema Daneil",
+      "studentId": "ETS0198/18",
+      "studentIdNorm": "ets019818",
+      "groupNum": 1,
+      "sheetRow": 25,
+      "telegram": "@daisies_76",
+      "phone": "0940247677",
+      "w1Present": false
+    },
+    {
+      "fullName": "Arsema Wondwossen Bezabih",
+      "studentId": "ETS0200/18",
+      "studentIdNorm": "ets020018",
+      "groupNum": 1,
+      "sheetRow": 26,
+      "telegram": "@arsu_1221",
+      "phone": "0985860870",
+      "w1Present": false
+    },
+    {
+      "fullName": "Aschalew Zewdu",
+      "studentId": "ETS0204/18",
+      "studentIdNorm": "ets020418",
+      "groupNum": 1,
+      "sheetRow": 27,
+      "telegram": "@asche19_19",
+      "phone": "0990118277",
+      "w1Present": false
+    },
+    {
+      "fullName": "Awel Jemal Geleto",
+      "studentId": "ETS0236/19",
+      "studentIdNorm": "ets023619",
+      "groupNum": 1,
+      "sheetRow": 28,
+      "telegram": "@Purposefulman1",
+      "phone": "0913518546",
+      "w1Present": false
+    },
+    {
+      "fullName": "Balela Jarso Gololcha",
+      "studentId": "ETS0232/18",
+      "studentIdNorm": "ets023218",
+      "groupNum": 1,
+      "sheetRow": 29,
+      "telegram": "@IamOro1",
+      "phone": "0916401029",
+      "w1Present": false
+    },
+    {
+      "fullName": "Beamlak Haile",
+      "studentId": "ETS0245/18",
+      "studentIdNorm": "ets024518",
+      "groupNum": 1,
+      "sheetRow": 30,
+      "telegram": "@Hope100i",
+      "phone": "0977764466",
+      "w1Present": false
+    },
+    {
+      "fullName": "Beimnet Akale",
+      "studentId": "ETS0250/18",
+      "studentIdNorm": "ets025018",
+      "groupNum": 1,
+      "sheetRow": 31,
+      "telegram": "@B3AE5",
+      "phone": "0988151074",
+      "w1Present": true
+    },
+    {
+      "fullName": "Bemnet Kassa",
+      "studentId": "ETS0267/18",
+      "studentIdNorm": "ets026718",
+      "groupNum": 1,
+      "sheetRow": 32,
+      "telegram": "@Velora_bloom27",
+      "phone": "0904078899",
+      "w1Present": true
+    },
+    {
+      "fullName": "Bereket Muluken",
+      "studentId": "ETS0287/19",
+      "studentIdNorm": "ets028719",
+      "groupNum": 1,
+      "sheetRow": 33,
+      "telegram": "@beek_110",
+      "phone": "0964660572",
+      "w1Present": true
+    },
+    {
+      "fullName": "Bereket Tekil",
+      "studentId": "ETS0269/17",
+      "studentIdNorm": "ets026917",
+      "groupNum": 1,
+      "sheetRow": 34,
+      "telegram": "@ethialcG",
+      "phone": "0948933880",
+      "w1Present": false
+    },
+    {
+      "fullName": "Beteab Merid",
+      "studentId": "ETS028318",
+      "studentIdNorm": "ets028318",
+      "groupNum": 1,
+      "sheetRow": 35,
+      "telegram": "@Enoch1221",
+      "phone": "0998234538",
+      "w1Present": false
+    },
+    {
+      "fullName": "Betelhem Kebede",
+      "studentId": "ETS0286/18",
+      "studentIdNorm": "ets028618",
+      "groupNum": 1,
+      "sheetRow": 36,
+      "telegram": "@CKERFHH",
+      "phone": "0936663294",
+      "w1Present": false
+    },
+    {
+      "fullName": "Betelhem Teshager",
+      "studentId": "ETS0289/18",
+      "studentIdNorm": "ets028918",
+      "groupNum": 1,
+      "sheetRow": 37,
+      "telegram": "@truth7890",
+      "phone": "0972810918",
+      "w1Present": true
+    },
+    {
+      "fullName": "Betlhem Asamnew Chernet",
+      "studentId": "ETS0297/18",
+      "studentIdNorm": "ets029718",
+      "groupNum": 1,
+      "sheetRow": 38,
+      "telegram": "@Beti0526",
+      "phone": "0978186361",
+      "w1Present": false
+    },
+    {
+      "fullName": "Betselot Takele",
+      "studentId": "ETS0304/18",
+      "studentIdNorm": "ets030418",
+      "groupNum": 1,
+      "sheetRow": 39,
+      "telegram": "@Lale_BT",
+      "phone": "0988387202",
+      "w1Present": false
+    },
+    {
+      "fullName": "Bezawit Aysheshum Shiferaw",
+      "studentId": "ETS0311/18",
+      "studentIdNorm": "ets031118",
+      "groupNum": 1,
+      "sheetRow": 40,
+      "telegram": "@Bezi_A1",
+      "phone": "0936468595",
+      "w1Present": false
+    },
+    {
+      "fullName": "Bezawit Girma",
+      "studentId": "ETS0337/19",
+      "studentIdNorm": "ets033719",
+      "groupNum": 2,
+      "sheetRow": 44,
+      "telegram": "@bgzta",
+      "phone": "0993394239",
+      "w1Present": true
+    },
+    {
+      "fullName": "Bezawit Legesse Gebeyehu",
+      "studentId": "ETS0312/18",
+      "studentIdNorm": "ets031218",
+      "groupNum": 2,
+      "sheetRow": 45,
+      "telegram": "@Vespers11",
+      "phone": "0920560883",
+      "w1Present": true
+    },
+    {
+      "fullName": "Bezawit Tewodros",
+      "studentId": "ETS0316/18",
+      "studentIdNorm": "ets031618",
+      "groupNum": 2,
+      "sheetRow": 46,
+      "telegram": "@beb0502",
+      "phone": "0905856236",
+      "w1Present": true
+    },
+    {
+      "fullName": "Bilise Mitiku",
+      "studentId": "ETS0323/18",
+      "studentIdNorm": "ets032318",
+      "groupNum": 2,
+      "sheetRow": 47,
+      "telegram": "@mebson6",
+      "phone": "0960569688",
+      "w1Present": false
+    },
+    {
+      "fullName": "Birukhun Alemayehu Tsige",
+      "studentId": "ETS0386/19",
+      "studentIdNorm": "ets038619",
+      "groupNum": 2,
+      "sheetRow": 48,
+      "telegram": "@aurevian_B",
+      "phone": "0942725153",
+      "w1Present": false
+    },
+    {
+      "fullName": "Bona Tenu Tegegne",
+      "studentId": "ETS0368/18",
+      "studentIdNorm": "ets036818",
+      "groupNum": 2,
+      "sheetRow": 49,
+      "telegram": "@be1my",
+      "phone": "0933237370",
+      "w1Present": false
+    },
+    {
+      "fullName": "Bruk Desalegn Dana",
+      "studentId": "ETS0373/18",
+      "studentIdNorm": "ets037318",
+      "groupNum": 2,
+      "sheetRow": 50,
+      "telegram": "@bruk045",
+      "phone": "0927491800",
+      "w1Present": true
+    },
+    {
+      "fullName": "Dagmawi Wubshet",
+      "studentId": "ETS0411/18",
+      "studentIdNorm": "ets041118",
+      "groupNum": 2,
+      "sheetRow": 51,
+      "telegram": "@davios19",
+      "phone": "0967777034",
+      "w1Present": true
+    },
+    {
+      "fullName": "Daneil Worku",
+      "studentId": "ETS0432/18",
+      "studentIdNorm": "ets043218",
+      "groupNum": 2,
+      "sheetRow": 52,
+      "telegram": "@daniel7935",
+      "phone": "0979350983",
+      "w1Present": true
+    },
+    {
+      "fullName": "Daniel Eshetie",
+      "studentId": "ETS0423/18",
+      "studentIdNorm": "ets042318",
+      "groupNum": 2,
+      "sheetRow": 53,
+      "telegram": "@danieshetie",
+      "phone": "0984744088",
+      "w1Present": false
+    },
+    {
+      "fullName": "Ebrahim Ali Musa",
+      "studentId": "ETS0484/18",
+      "studentIdNorm": "ets048418",
+      "groupNum": 2,
+      "sheetRow": 54,
+      "telegram": "@Ebba73",
+      "phone": "0926485588",
+      "w1Present": false
+    },
+    {
+      "fullName": "Edilawit Demisachew",
+      "studentId": "ETS0493/18",
+      "studentIdNorm": "ets049318",
+      "groupNum": 2,
+      "sheetRow": 55,
+      "telegram": "@edil2333",
+      "phone": "0920139724",
+      "w1Present": true
+    },
+    {
+      "fullName": "Edlawit Eyob Mersha",
+      "studentId": "ETS0437/18",
+      "studentIdNorm": "ets043718",
+      "groupNum": 2,
+      "sheetRow": 56,
+      "telegram": "@Eduedll",
+      "phone": "0973168716",
+      "w1Present": false
+    },
+    {
+      "fullName": "Edlawit Nurelegne",
+      "studentId": "ETS0500/18",
+      "studentIdNorm": "ets050018",
+      "groupNum": 2,
+      "sheetRow": 57,
+      "telegram": "@Mainly_edl",
+      "phone": "0977264065",
+      "w1Present": false
+    },
+    {
+      "fullName": "Efrata Teshale",
+      "studentId": "ETS0512/18",
+      "studentIdNorm": "ets051218",
+      "groupNum": 2,
+      "sheetRow": 58,
+      "telegram": "@efru_99",
+      "phone": "0940726669",
+      "w1Present": false
+    },
+    {
+      "fullName": "Efrem Welu Kidanu",
+      "studentId": "ETS0514/18",
+      "studentIdNorm": "ets051418",
+      "groupNum": 2,
+      "sheetRow": 59,
+      "telegram": "@neversaydiexyz",
+      "phone": "0979253123",
+      "w1Present": true
+    },
+    {
+      "fullName": "Eleni Gebretsadkan Kassahun",
+      "studentId": "ETS0527/18",
+      "studentIdNorm": "ets052718",
+      "groupNum": 2,
+      "sheetRow": 60,
+      "telegram": "@el_en_i",
+      "phone": "0942552064",
+      "w1Present": true
+    },
+    {
+      "fullName": "Elroi Samuel",
+      "studentId": "ETS0562/19",
+      "studentIdNorm": "ets056219",
+      "groupNum": 2,
+      "sheetRow": 61,
+      "telegram": "@love_is_jesusss",
+      "phone": "0943174074",
+      "w1Present": true
+    },
+    {
+      "fullName": "Elshaday Samuel",
+      "studentId": "ETS0553/18",
+      "studentIdNorm": "ets055318",
+      "groupNum": 2,
+      "sheetRow": 62,
+      "telegram": "@ElshadaySam",
+      "phone": "0906085995",
+      "w1Present": true
+    },
+    {
+      "fullName": "Ethanim Fikru Assefa",
+      "studentId": "ETS0589/18",
+      "studentIdNorm": "ets058918",
+      "groupNum": 2,
+      "sheetRow": 63,
+      "telegram": "@somegirl98",
+      "phone": "0957965914",
+      "w1Present": false
+    },
+    {
+      "fullName": "Etsub Tariku Habtamu",
+      "studentId": "ETS0616/19",
+      "studentIdNorm": "ets061619",
+      "groupNum": 2,
+      "sheetRow": 64,
+      "telegram": "@alora116",
+      "phone": "0910523023",
+      "w1Present": false
+    },
+    {
+      "fullName": "Eyerusalem Ashagre",
+      "studentId": "ETS0598/18",
+      "studentIdNorm": "ets059818",
+      "groupNum": 2,
+      "sheetRow": 65,
+      "telegram": "@mom0423",
+      "phone": "0904672237",
+      "w1Present": false
+    },
+    {
+      "fullName": "Eyerusalem Atnafu",
+      "studentId": "ETS0599/18",
+      "studentIdNorm": "ets059918",
+      "groupNum": 2,
+      "sheetRow": 66,
+      "telegram": "@jeab_06",
+      "phone": "0929521869",
+      "w1Present": true
+    },
+    {
+      "fullName": "Eyob Ager",
+      "studentId": "ETS0601/18",
+      "studentIdNorm": "ets060118",
+      "groupNum": 2,
+      "sheetRow": 67,
+      "telegram": "@eyuu_1",
+      "phone": "0991352029",
+      "w1Present": true
+    },
+    {
+      "fullName": "Eyob Bekele",
+      "studentId": "ETS0602/18",
+      "studentIdNorm": "ets060218",
+      "groupNum": 2,
+      "sheetRow": 68,
+      "telegram": "@faybea",
+      "phone": "0942653254",
+      "w1Present": false
+    },
+    {
+      "fullName": "Eyob Habtamu",
+      "studentId": "ETS0608/18",
+      "studentIdNorm": "ets060818",
+      "groupNum": 2,
+      "sheetRow": 69,
+      "telegram": "@DaRealLoba",
+      "phone": "0937278058",
+      "w1Present": true
+    },
+    {
+      "fullName": "Eyuel Tameru",
+      "studentId": "GSE0096/18",
+      "studentIdNorm": "gse009618",
+      "groupNum": 2,
+      "sheetRow": 70,
+      "telegram": "@eyuel777",
+      "phone": "0939162659",
+      "w1Present": true
+    },
+    {
+      "fullName": "Faris Ibrahim Osman",
+      "studentId": "ETS0649/18",
+      "studentIdNorm": "ets064918",
+      "groupNum": 2,
+      "sheetRow": 71,
+      "telegram": "@Faiba01",
+      "phone": "0998586859",
+      "w1Present": true
+    },
+    {
+      "fullName": "Fenen Sheleme",
+      "studentId": "ETS0659/18",
+      "studentIdNorm": "ets065918",
+      "groupNum": 2,
+      "sheetRow": 72,
+      "telegram": "@fenen_sh",
+      "phone": "0963123367",
+      "w1Present": false
+    },
+    {
+      "fullName": "Fikir Teshome",
+      "studentId": "ETS0588/17",
+      "studentIdNorm": "ets058817",
+      "groupNum": 2,
+      "sheetRow": 73,
+      "telegram": "@Fifi88tesh",
+      "phone": "0985415755",
+      "w1Present": false
+    },
+    {
+      "fullName": "Firans Abera",
+      "studentId": "ETS0686/18",
+      "studentIdNorm": "ets068618",
+      "groupNum": 2,
+      "sheetRow": 74,
+      "telegram": "@Rans2398",
+      "phone": "0932252175",
+      "w1Present": false
+    },
+    {
+      "fullName": "Firaol Lemesa",
+      "studentId": "ETS1234",
+      "studentIdNorm": "ets1234",
+      "groupNum": 3,
+      "sheetRow": 78,
+      "telegram": "@verax3477",
+      "phone": "0914830722",
+      "w1Present": false
+    },
+    {
+      "fullName": "Gelila Eyouel",
+      "studentId": "ETS0765/19",
+      "studentIdNorm": "ets076519",
+      "groupNum": 3,
+      "sheetRow": 79,
+      "telegram": "@ThEmilliaa",
+      "phone": "0907392899",
+      "w1Present": false
+    },
+    {
+      "fullName": "Girmaw Meseret Jegnie",
+      "studentId": "ETS1709/17",
+      "studentIdNorm": "ets170917",
+      "groupNum": 3,
+      "sheetRow": 80,
+      "telegram": "@Girmameseret",
+      "phone": "0918063761",
+      "w1Present": false
+    },
+    {
+      "fullName": "Goytom Kelayu",
+      "studentId": "ETS1710/17",
+      "studentIdNorm": "ets171017",
+      "groupNum": 3,
+      "sheetRow": 81,
+      "telegram": "@gkktbl",
+      "phone": "0930189077",
+      "w1Present": false
+    },
+    {
+      "fullName": "Habtamu Dereje Alemayehu",
+      "studentId": "ETS0796/19",
+      "studentIdNorm": "ets079619",
+      "groupNum": 3,
+      "sheetRow": 82,
+      "telegram": "@HD13hab13",
+      "phone": "0901902838",
+      "w1Present": true
+    },
+    {
+      "fullName": "Habtamu Tayachew",
+      "studentId": "ETS0747/18",
+      "studentIdNorm": "ets074718",
+      "groupNum": 3,
+      "sheetRow": 83,
+      "telegram": "@wolf121621",
+      "phone": "0918687068",
+      "w1Present": true
+    },
+    {
+      "fullName": "Hailemikael Adugna",
+      "studentId": "Ugr/43635/19",
+      "studentIdNorm": "ugr4363519",
+      "groupNum": 3,
+      "sheetRow": 84,
+      "telegram": "@Hailead2116",
+      "phone": "0975093550",
+      "w1Present": false
+    },
+    {
+      "fullName": "Hamziya Beyan Bekera",
+      "studentId": "ETS0819/19",
+      "studentIdNorm": "ets081919",
+      "groupNum": 3,
+      "sheetRow": 85,
+      "telegram": "@Hamzinaan",
+      "phone": "0974541310",
+      "w1Present": true
+    },
+    {
+      "fullName": "Hanan Reshad Jemal",
+      "studentId": "ETS0777/18",
+      "studentIdNorm": "ets077718",
+      "groupNum": 3,
+      "sheetRow": 86,
+      "telegram": "@vaya513",
+      "phone": "0931484046",
+      "w1Present": true
+    },
+    {
+      "fullName": "Helen Ashenafi",
+      "studentId": "ETS0798/18",
+      "studentIdNorm": "ets079818",
+      "groupNum": 3,
+      "sheetRow": 87,
+      "telegram": "@Helvic_Mute",
+      "phone": "0909111973",
+      "w1Present": true
+    },
+    {
+      "fullName": "Helina Kassahun",
+      "studentId": "ETS0804/18",
+      "studentIdNorm": "ets080418",
+      "groupNum": 3,
+      "sheetRow": 88,
+      "telegram": "@Heli_lorina",
+      "phone": "0962120296",
+      "w1Present": true
+    },
+    {
+      "fullName": "Hilina Dagnachew Tesfaw",
+      "studentId": "ETS0879/19",
+      "studentIdNorm": "ets087919",
+      "groupNum": 3,
+      "sheetRow": 89,
+      "telegram": "@Hilawe_D",
+      "phone": "0925587950",
+      "w1Present": false
+    },
+    {
+      "fullName": "Husam Jemal",
+      "studentId": "ETS0704/15",
+      "studentIdNorm": "ets070415",
+      "groupNum": 3,
+      "sheetRow": 90,
+      "telegram": "@rawazema",
+      "phone": "0967734919",
+      "w1Present": false
+    },
+    {
+      "fullName": "Israel Cherinet",
+      "studentId": "ETS0855/18",
+      "studentIdNorm": "ets085518",
+      "groupNum": 3,
+      "sheetRow": 91,
+      "telegram": "@abysinia12 / @israabcd",
+      "phone": "0711309979",
+      "w1Present": false
+    },
+    {
+      "fullName": "Kalkidan Fisseha Eshetu",
+      "studentId": "ETS0898/18",
+      "studentIdNorm": "ets089818",
+      "groupNum": 3,
+      "sheetRow": 92,
+      "telegram": "@Rokaye54",
+      "phone": "0952095289",
+      "w1Present": true
+    },
+    {
+      "fullName": "Kalkidan Mamaru",
+      "studentId": "ETS0900/18",
+      "studentIdNorm": "ets090018",
+      "groupNum": 3,
+      "sheetRow": 93,
+      "telegram": "@K17ya",
+      "phone": "0981599739",
+      "w1Present": true
+    },
+    {
+      "fullName": "Kalkidan Yenesew",
+      "studentId": "ETS0906/18",
+      "studentIdNorm": "ets090618",
+      "groupNum": 3,
+      "sheetRow": 94,
+      "telegram": "@kalyenesew",
+      "phone": "0928799901",
+      "w1Present": false
+    },
+    {
+      "fullName": "Kanofi Wesenu",
+      "studentId": "ETS0908/18",
+      "studentIdNorm": "ets090818",
+      "groupNum": 3,
+      "sheetRow": 95,
+      "telegram": "@Dagmy99",
+      "phone": "0906340015",
+      "w1Present": true
+    },
+    {
+      "fullName": "Kebek Seifu Abdo",
+      "studentId": "ETS097019",
+      "studentIdNorm": "ets097019",
+      "groupNum": 3,
+      "sheetRow": 96,
+      "telegram": "@ketumaketi",
+      "phone": "0981266331",
+      "w1Present": false
+    },
+    {
+      "fullName": "Kemal Kabeto",
+      "studentId": "ETS0977/19",
+      "studentIdNorm": "ets097719",
+      "groupNum": 3,
+      "sheetRow": 97,
+      "telegram": "@Yanif14n",
+      "phone": "0935930924",
+      "w1Present": false
+    },
+    {
+      "fullName": "Kemer Ahmed Issa",
+      "studentId": "ETS0915/18",
+      "studentIdNorm": "ets091518",
+      "groupNum": 3,
+      "sheetRow": 98,
+      "telegram": "@Zikut",
+      "phone": "0901164237",
+      "w1Present": true
+    },
+    {
+      "fullName": "Kemeria Abdela",
+      "studentId": "ETS0916/18",
+      "studentIdNorm": "ets091618",
+      "groupNum": 3,
+      "sheetRow": 99,
+      "telegram": "@Gratefull07",
+      "phone": "0960899373",
+      "w1Present": true
+    },
+    {
+      "fullName": "Kena Negash",
+      "studentId": "ETS0980/19",
+      "studentIdNorm": "ets098019",
+      "groupNum": 3,
+      "sheetRow": 100,
+      "telegram": "@Anek765",
+      "phone": "0904092205",
+      "w1Present": false
+    },
+    {
+      "fullName": "Kidist Yilma Hailegebreal",
+      "studentId": "ETS0938/18",
+      "studentIdNorm": "ets093818",
+      "groupNum": 3,
+      "sheetRow": 101,
+      "telegram": "@kidistyilma",
+      "phone": "0902833601",
+      "w1Present": false
+    },
+    {
+      "fullName": "Kindie Kassahun Belete",
+      "studentId": "GSR0095",
+      "studentIdNorm": "gsr0095",
+      "groupNum": 3,
+      "sheetRow": 102,
+      "telegram": "@Kindx",
+      "phone": "0920464493",
+      "w1Present": false
+    },
+    {
+      "fullName": "Koket Meseret Shiferaw",
+      "studentId": "ETS0975/18",
+      "studentIdNorm": "ets097518",
+      "groupNum": 3,
+      "sheetRow": 103,
+      "telegram": "@firiinsif",
+      "phone": "0943119244",
+      "w1Present": true
+    },
+    {
+      "fullName": "Lidya Demessew",
+      "studentId": "ETS1009/18",
+      "studentIdNorm": "ets100918",
+      "groupNum": 3,
+      "sheetRow": 104,
+      "telegram": "@Lee_lili",
+      "phone": "0965940956",
+      "w1Present": true
+    },
+    {
+      "fullName": "Mahlet Eyoel",
+      "studentId": "ETS1047/18",
+      "studentIdNorm": "ets104718",
+      "groupNum": 3,
+      "sheetRow": 105,
+      "telegram": "@mah_eyu",
+      "phone": "0955230552",
+      "w1Present": true
+    },
+    {
+      "fullName": "Majok Akol Majok",
+      "studentId": "ETS1859/17",
+      "studentIdNorm": "ets185917",
+      "groupNum": 3,
+      "sheetRow": 106,
+      "telegram": "@majschar",
+      "phone": "0940161158",
+      "w1Present": false
+    },
+    {
+      "fullName": "Meba Fikru",
+      "studentId": "ETS1075/18",
+      "studentIdNorm": "ets107518",
+      "groupNum": 3,
+      "sheetRow": 107,
+      "telegram": "@Meba_Fi",
+      "phone": "0905373583",
+      "w1Present": true
+    },
+    {
+      "fullName": "Mekdelawit Million Hunde",
+      "studentId": "ETS1082/18",
+      "studentIdNorm": "ets108218",
+      "groupNum": 3,
+      "sheetRow": 108,
+      "telegram": "@Maddalena1621",
+      "phone": "0925654555",
+      "w1Present": true
+    },
+    {
+      "fullName": "Mekdes Heyo",
+      "studentId": "ETS1085/18",
+      "studentIdNorm": "ets108518",
+      "groupNum": 4,
+      "sheetRow": 112,
+      "telegram": "@siparaaaaaaa",
+      "phone": "0932363591",
+      "w1Present": true
+    },
+    {
+      "fullName": "Mekibib Taye Birhanie",
+      "studentId": "ETS0964/17",
+      "studentIdNorm": "ets096417",
+      "groupNum": 4,
+      "sheetRow": 113,
+      "telegram": "@ecclesiastes21",
+      "phone": "0960518550",
+      "w1Present": false
+    },
+    {
+      "fullName": "Meklit Abinet",
+      "studentId": "ETS1087/18",
+      "studentIdNorm": "ets108718",
+      "groupNum": 4,
+      "sheetRow": 114,
+      "telegram": "@Mek_21Ab",
+      "phone": "0921101119",
+      "w1Present": true
+    },
+    {
+      "fullName": "Meklit Kassahun",
+      "studentId": "ETS1091/18",
+      "studentIdNorm": "ets109118",
+      "groupNum": 4,
+      "sheetRow": 115,
+      "telegram": "@Meklit9",
+      "phone": "0978783691",
+      "w1Present": true
+    },
+    {
+      "fullName": "Mengistu Taye",
+      "studentId": "ETS1105/18",
+      "studentIdNorm": "ets110518",
+      "groupNum": 4,
+      "sheetRow": 116,
+      "telegram": "@mengistu97",
+      "phone": "0979844860",
+      "w1Present": true
+    },
+    {
+      "fullName": "Merry Desalegn Jifar",
+      "studentId": "UUR01601/18",
+      "studentIdNorm": "uur0160118",
+      "groupNum": 4,
+      "sheetRow": 117,
+      "telegram": "@Bella_Atrix",
+      "phone": "0968045567",
+      "w1Present": false
+    },
+    {
+      "fullName": "Mersinan Mekonen Jima",
+      "studentId": "ETS1122/18",
+      "studentIdNorm": "ets112218",
+      "groupNum": 4,
+      "sheetRow": 118,
+      "telegram": "@merco_31",
+      "phone": "0931119421",
+      "w1Present": true
+    },
+    {
+      "fullName": "Mesfin Malede",
+      "studentId": "ETS1166/19",
+      "studentIdNorm": "ets116619",
+      "groupNum": 4,
+      "sheetRow": 119,
+      "telegram": "@Mesfin_68",
+      "phone": "0945417168",
+      "w1Present": false
+    },
+    {
+      "fullName": "Mikias Getnet",
+      "studentId": "ETS1152/18",
+      "studentIdNorm": "ets115218",
+      "groupNum": 4,
+      "sheetRow": 120,
+      "telegram": "@Mitralion",
+      "phone": "0909917253",
+      "w1Present": false
+    },
+    {
+      "fullName": "Mikiyas Aklil",
+      "studentId": "ETS1153/18",
+      "studentIdNorm": "ets115318",
+      "groupNum": 4,
+      "sheetRow": 121,
+      "telegram": "@Mr_ro_bo_t",
+      "phone": "0976060966",
+      "w1Present": false
+    },
+    {
+      "fullName": "Milkesa Fikadu Huluka",
+      "studentId": "ETS1212/19",
+      "studentIdNorm": "ets121219",
+      "groupNum": 4,
+      "sheetRow": 122,
+      "telegram": "@R3ali2m",
+      "phone": "0959498538",
+      "w1Present": false
+    },
+    {
+      "fullName": "Milkonan Tesfaye Gemeda",
+      "studentId": "Stu001263",
+      "studentIdNorm": "stu001263",
+      "groupNum": 4,
+      "sheetRow": 123,
+      "telegram": "@milkoGod",
+      "phone": "0934184453",
+      "w1Present": false
+    },
+    {
+      "fullName": "Misganaw Abneh",
+      "studentId": "ETS1182/18",
+      "studentIdNorm": "ets118218",
+      "groupNum": 4,
+      "sheetRow": 124,
+      "telegram": "@Misg1_23",
+      "phone": "0951260712",
+      "w1Present": true
+    },
+    {
+      "fullName": "Mohammedamin",
+      "studentId": "ETS1247/19",
+      "studentIdNorm": "ets124719",
+      "groupNum": 4,
+      "sheetRow": 125,
+      "telegram": "@mahir_70",
+      "phone": "0998134295",
+      "w1Present": true
+    },
+    {
+      "fullName": "Nafyad Tahir Nemo",
+      "studentId": "ETS1221/18",
+      "studentIdNorm": "ets122118",
+      "groupNum": 4,
+      "sheetRow": 126,
+      "telegram": "@brilliant2",
+      "phone": "0968699496",
+      "w1Present": false
+    },
+    {
+      "fullName": "Nahom Hailu Estifanos",
+      "studentId": "ETS1236/18",
+      "studentIdNorm": "ets123618",
+      "groupNum": 4,
+      "sheetRow": 127,
+      "telegram": "@Stoic_eros",
+      "phone": "0912326394",
+      "w1Present": true
+    },
+    {
+      "fullName": "Nardos Shiferaw Gebre",
+      "studentId": "ETS1318/19",
+      "studentIdNorm": "ets131819",
+      "groupNum": 4,
+      "sheetRow": 128,
+      "telegram": "@Nairy12",
+      "phone": "0934911259",
+      "w1Present": false
+    },
+    {
+      "fullName": "Nathan Ashebir Kochito",
+      "studentId": "ETS1040/15",
+      "studentIdNorm": "ets104015",
+      "groupNum": 4,
+      "sheetRow": 129,
+      "telegram": "@Natixolife",
+      "phone": "0947480938",
+      "w1Present": false
+    },
+    {
+      "fullName": "Nathnael Andualem",
+      "studentId": "ETS1141/17",
+      "studentIdNorm": "ets114117",
+      "groupNum": 4,
+      "sheetRow": 130,
+      "telegram": "@Graviton_Matrix",
+      "phone": "0987657133",
+      "w1Present": false
+    },
+    {
+      "fullName": "Natnael Abebaw",
+      "studentId": "ETS1345/19",
+      "studentIdNorm": "ets134519",
+      "groupNum": 4,
+      "sheetRow": 131,
+      "telegram": "@nat_genz",
+      "phone": "0994056922",
+      "w1Present": true
+    },
+    {
+      "fullName": "Nebat Kedir",
+      "studentId": "ETS1334/18",
+      "studentIdNorm": "ets133418",
+      "groupNum": 4,
+      "sheetRow": 132,
+      "telegram": "@mohamezi",
+      "phone": "0903607059",
+      "w1Present": true
+    },
+    {
+      "fullName": "Nebyu Ermias",
+      "studentId": "ETS1347/18",
+      "studentIdNorm": "ets134718",
+      "groupNum": 4,
+      "sheetRow": 133,
+      "telegram": "@Nebyu_0",
+      "phone": "0939406637",
+      "w1Present": true
+    },
+    {
+      "fullName": "Samrawit Asmare",
+      "studentId": "ETS1463/18",
+      "studentIdNorm": "ets146318",
+      "groupNum": 4,
+      "sheetRow": 134,
+      "telegram": "@eemahuse",
+      "phone": "0980665219",
+      "w1Present": true
+    },
+    {
+      "fullName": "Saron Gizachew",
+      "studentId": "ETS1497/18",
+      "studentIdNorm": "ets149718",
+      "groupNum": 4,
+      "sheetRow": 135,
+      "telegram": "@sweetie242",
+      "phone": "0944084892",
+      "w1Present": false
+    },
+    {
+      "fullName": "Selam Dereje",
+      "studentId": "ETS1515/18",
+      "studentIdNorm": "ets151518",
+      "groupNum": 4,
+      "sheetRow": 136,
+      "telegram": "@Selamd20",
+      "phone": "0972354787",
+      "w1Present": true
+    },
+    {
+      "fullName": "Selome Alebachew",
+      "studentId": "ETS1526/18",
+      "studentIdNorm": "ets152618",
+      "groupNum": 4,
+      "sheetRow": 137,
+      "telegram": "@SANDAY98",
+      "phone": "0926206274",
+      "w1Present": true
+    },
+    {
+      "fullName": "Sena Yadeta",
+      "studentId": "ETS1532/18",
+      "studentIdNorm": "ets153218",
+      "groupNum": 4,
+      "sheetRow": 138,
+      "telegram": "@senafan_01",
+      "phone": "0961856447",
+      "w1Present": false
+    },
+    {
+      "fullName": "Sertsefire Daniel",
+      "studentId": "ETS1533/18",
+      "studentIdNorm": "ets153318",
+      "groupNum": 4,
+      "sheetRow": 139,
+      "telegram": "@sertse_dan",
+      "phone": "0960541109",
+      "w1Present": false
+    },
+    {
+      "fullName": "Soliyana Berhanu",
+      "studentId": "ETS1577/18",
+      "studentIdNorm": "ets157718",
+      "groupNum": 4,
+      "sheetRow": 140,
+      "telegram": "@Soliy_B",
+      "phone": "0935648858",
+      "w1Present": true
+    },
+    {
+      "fullName": "Soliyana Wasiyhun",
+      "studentId": "ETS1304/16",
+      "studentIdNorm": "ets130416",
+      "groupNum": 4,
+      "sheetRow": 141,
+      "telegram": "@naniyana",
+      "phone": "0940701717",
+      "w1Present": false
+    },
+    {
+      "fullName": "Solomon Belete",
+      "studentId": "ETS1581/18",
+      "studentIdNorm": "ets158118",
+      "groupNum": 4,
+      "sheetRow": 142,
+      "telegram": "@brave_1888",
+      "phone": "0934682015",
+      "w1Present": true
+    },
+    {
+      "fullName": "Solomon Lemlemu",
+      "studentId": "ETS1642/19",
+      "studentIdNorm": "ets164219",
+      "groupNum": 5,
+      "sheetRow": 146,
+      "telegram": "@cola3008",
+      "phone": "0980222454",
+      "w1Present": true
+    },
+    {
+      "fullName": "Sosina Anteneh",
+      "studentId": "ETS1587/18",
+      "studentIdNorm": "ets158718",
+      "groupNum": 5,
+      "sheetRow": 147,
+      "telegram": "@Msosi21",
+      "phone": "0924000822",
+      "w1Present": false
+    },
+    {
+      "fullName": "Surafel Tadesse",
+      "studentId": "ETS1597/18",
+      "studentIdNorm": "ets159718",
+      "groupNum": 5,
+      "sheetRow": 148,
+      "telegram": "@surafeltd",
+      "phone": "0938057315",
+      "w1Present": false
+    },
+    {
+      "fullName": "Suweyba Nekir",
+      "studentId": "ETS1605/18",
+      "studentIdNorm": "ets160518",
+      "groupNum": 5,
+      "sheetRow": 149,
+      "telegram": "@Nnnnnm_1212",
+      "phone": "0980802807",
+      "w1Present": false
+    },
+    {
+      "fullName": "Temesgen Getiso",
+      "studentId": "ETS1624/18",
+      "studentIdNorm": "ets162418",
+      "groupNum": 5,
+      "sheetRow": 150,
+      "telegram": "@teme1127",
+      "phone": "0960705358",
+      "w1Present": false
+    },
+    {
+      "fullName": "Tigist Anetse",
+      "studentId": "ETS1638/18",
+      "studentIdNorm": "ets163818",
+      "groupNum": 5,
+      "sheetRow": 151,
+      "telegram": "@tigistanetse",
+      "phone": "0985076093",
+      "w1Present": true
+    },
+    {
+      "fullName": "Tigist Tesfaye",
+      "studentId": "ETS1640/18",
+      "studentIdNorm": "ets164018",
+      "groupNum": 5,
+      "sheetRow": 152,
+      "telegram": "@Zmariam21",
+      "phone": "0929697654",
+      "w1Present": false
+    },
+    {
+      "fullName": "Toyyib Mohammed Hammedu",
+      "studentId": "ETS1654/18",
+      "studentIdNorm": "ets165418",
+      "groupNum": 5,
+      "sheetRow": 153,
+      "telegram": "@umh331",
+      "phone": "0907648908",
+      "w1Present": true
+    },
+    {
+      "fullName": "Tsion Abebe",
+      "studentId": "ETS173519",
+      "studentIdNorm": "ets173519",
+      "groupNum": 5,
+      "sheetRow": 154,
+      "telegram": "@Zionna0",
+      "phone": "0970614923",
+      "w1Present": false
+    },
+    {
+      "fullName": "Tsion Belay",
+      "studentId": "ETS1664/18",
+      "studentIdNorm": "ets166418",
+      "groupNum": 5,
+      "sheetRow": 155,
+      "telegram": "@noa_irl",
+      "phone": "0990413595",
+      "w1Present": true
+    },
+    {
+      "fullName": "Tsion Mebratu",
+      "studentId": "ETS1669/18",
+      "studentIdNorm": "ets166918",
+      "groupNum": 5,
+      "sheetRow": 156,
+      "telegram": "@Zion_32",
+      "phone": "0924712736",
+      "w1Present": false
+    },
+    {
+      "fullName": "Wintana Mengsteab Haddish",
+      "studentId": "ETS1691/18",
+      "studentIdNorm": "ets169118",
+      "groupNum": 5,
+      "sheetRow": 157,
+      "telegram": "@Winta_05",
+      "phone": "0965056326",
+      "w1Present": true
+    },
+    {
+      "fullName": "Wintana Tigistu",
+      "studentId": "ETS1455/17",
+      "studentIdNorm": "ets145517",
+      "groupNum": 5,
+      "sheetRow": 158,
+      "telegram": "@winaaa_21",
+      "phone": "0975645749",
+      "w1Present": true
+    },
+    {
+      "fullName": "Yabibal Walelegn",
+      "studentId": "EYS1767/19",
+      "studentIdNorm": "eys176719",
+      "groupNum": 5,
+      "sheetRow": 159,
+      "telegram": "@Pentagon776",
+      "phone": "0901928948",
+      "w1Present": false
+    },
+    {
+      "fullName": "Yabsra Brhanu",
+      "studentId": "ETS1471/17",
+      "studentIdNorm": "ets147117",
+      "groupNum": 5,
+      "sheetRow": 160,
+      "telegram": "@Yeab_mena17",
+      "phone": "0966420679",
+      "w1Present": false
+    },
+    {
+      "fullName": "Yared",
+      "studentId": "ETS1711/18",
+      "studentIdNorm": "ets171118",
+      "groupNum": 5,
+      "sheetRow": 161,
+      "telegram": "@atlan1",
+      "phone": "0932513607",
+      "w1Present": false
+    },
+    {
+      "fullName": "Yeabsira",
+      "studentId": "ETS1724/18",
+      "studentIdNorm": "ets172418",
+      "groupNum": 5,
+      "sheetRow": 162,
+      "telegram": "@aeilfaz_inaa_27",
+      "phone": "0985636265",
+      "w1Present": true
+    },
+    {
+      "fullName": "Yedideya Dawit",
+      "studentId": "ETS1733/18",
+      "studentIdNorm": "ets173318",
+      "groupNum": 5,
+      "sheetRow": 163,
+      "telegram": "@Haktooo",
+      "phone": "0988341795",
+      "w1Present": false
+    },
+    {
+      "fullName": "Yihenew Alemu Enyew",
+      "studentId": "ETS1751/18",
+      "studentIdNorm": "ets175118",
+      "groupNum": 5,
+      "sheetRow": 164,
+      "telegram": "@Eyayr",
+      "phone": "0931895627",
+      "w1Present": true
+    },
+    {
+      "fullName": "Yisak Gulilat",
+      "studentId": "ETS1754/18",
+      "studentIdNorm": "ets175418",
+      "groupNum": 5,
+      "sheetRow": 165,
+      "telegram": "@Ysk6987",
+      "phone": "0986640025",
+      "w1Present": true
+    },
+    {
+      "fullName": "Yisak Hailu",
+      "studentId": "ETS1756/18",
+      "studentIdNorm": "ets175618",
+      "groupNum": 5,
+      "sheetRow": 166,
+      "telegram": "@YisahakH",
+      "phone": "0984039232",
+      "w1Present": true
+    },
+    {
+      "fullName": "Yitayal Lingerew Mekonnen",
+      "studentId": "ETS1761/18",
+      "studentIdNorm": "ets176118",
+      "groupNum": 5,
+      "sheetRow": 167,
+      "telegram": "@ytlme13",
+      "phone": "0960466180",
+      "w1Present": true
+    },
+    {
+      "fullName": "Yohanes Alemnew Demissie",
+      "studentId": "ETS1766/18",
+      "studentIdNorm": "ets176618",
+      "groupNum": 5,
+      "sheetRow": 168,
+      "telegram": "@yo051598",
+      "phone": "0966008630",
+      "w1Present": true
+    },
+    {
+      "fullName": "Yohannes Mebratu",
+      "studentId": "ETS1775/18",
+      "studentIdNorm": "ets177518",
+      "groupNum": 5,
+      "sheetRow": 169,
+      "telegram": "@yo_hannesm",
+      "phone": "0928853846",
+      "w1Present": true
+    },
+    {
+      "fullName": "Yokabd Mulugeta Tadele",
+      "studentId": "ETS1782/18",
+      "studentIdNorm": "ets178218",
+      "groupNum": 5,
+      "sheetRow": 170,
+      "telegram": "@YM915",
+      "phone": "0987476489",
+      "w1Present": true
+    },
+    {
+      "fullName": "Yonas Ketema",
+      "studentId": "EETS 1787/18",
+      "studentIdNorm": "eets178718",
+      "groupNum": 5,
+      "sheetRow": 171,
+      "telegram": "@Joh_1430",
+      "phone": "0944519153",
+      "w1Present": true
+    },
+    {
+      "fullName": "Yonatan Girma",
+      "studentId": "ETS1509/16",
+      "studentIdNorm": "ets150916",
+      "groupNum": 5,
+      "sheetRow": 172,
+      "telegram": "@elpaccinoo",
+      "phone": "0957511275",
+      "w1Present": false
+    },
+    {
+      "fullName": "Yordanos Gosa",
+      "studentId": "ETS1803/18",
+      "studentIdNorm": "ets180318",
+      "groupNum": 5,
+      "sheetRow": 173,
+      "telegram": "@E_N_D_A_12",
+      "phone": "0979464028",
+      "w1Present": false
+    },
+    {
+      "fullName": "Zeamanuel Andualem",
+      "studentId": "ETS0146/17",
+      "studentIdNorm": "ets014617",
+      "groupNum": 5,
+      "sheetRow": 174,
+      "telegram": "@Zeweyne21",
+      "phone": "0948321865",
+      "w1Present": true
+    },
+    {
+      "fullName": "Zewdua Kidanu",
+      "studentId": "ETS1621/17",
+      "studentIdNorm": "ets162117",
+      "groupNum": 5,
+      "sheetRow": 175,
+      "telegram": "@hab23_91",
+      "phone": "0989723983",
+      "w1Present": false
+    },
+    {
+      "fullName": "Ziyadu Abdella",
+      "studentId": "ETS1843",
+      "studentIdNorm": "ets1843",
+      "groupNum": 5,
+      "sheetRow": 176,
+      "telegram": "@Zedo_BW",
+      "phone": "0982807994",
+      "w1Present": false
+    }
+  ]
+}
