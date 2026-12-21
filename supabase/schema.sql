@@ -55,3 +55,8 @@ create index if not exists idx_attendance_week_synced
 alter table public.students enable row level security;
 alter table public.sessions enable row level security;
 alter table public.attendance_logs enable row level security;
+
+-- Ensure server-side service_role has explicit privileges on newer Supabase projects
+grant usage on schema public to service_role;
+grant all privileges on table public.students, public.sessions, public.attendance_logs to service_role;
+revoke all privileges on table public.students, public.sessions, public.attendance_logs from anon, authenticated;
