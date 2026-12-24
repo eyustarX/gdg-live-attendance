@@ -1,6 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { isMentorAuthenticated } from "@/lib/mentor-cookies";
-import { setManualStudentAttendance } from "@/lib/store";
+import { isSheetsConfigured } from "@/lib/sheets-sync";
+import { autoSyncWeekIfDue, setManualStudentAttendance } from "@/lib/store";
 
 export async function POST(req: NextRequest) {
   if (!(await isMentorAuthenticated())) {
@@ -16,7 +17,17 @@ export async function POST(req: NextRequest) {
     if (!Number.isInteger(weekNum) || weekNum < 1 || weekNum > 11 || !body.studentIdFk) {
       return NextResponse.json({ error: "Invalid attendance update payload." }, { status: 400 });
     }
-    await setManualStudentAttendance(weekNum, body.studentIdFk, Boolean(body.present));
+    const present = Boolean(body.present);
+    await setManualStudentAttendance(weekNum, body.studentIdFk, present);
+    if (present && isSheetsConfigured()) {
+      after(async () => {
+        try {
+          await autoSyncWeekIfDue(weekNum);
+        } catch (err) {
+          console.error("[auto-sync] manual attendance background sync failed:", err);
+        }
+      });
+    }
     return NextResponse.json({ ok: true });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Failed to update student attendance.";

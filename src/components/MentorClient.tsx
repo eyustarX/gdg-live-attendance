@@ -98,7 +98,7 @@ export default function MentorClient() {
   const [bannerMsg, setBannerMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   const [syncing, setSyncing] = useState(false);
-  const [autoSync, setAutoSync] = useState(false);
+  const [autoSync, setAutoSync] = useState(true);
   const [togglingSession, setTogglingSession] = useState(false);
 
   // Add Unlisted Student Modal
@@ -112,6 +112,12 @@ export default function MentorClient() {
   const [addingStudent, setAddingStudent] = useState(false);
 
   const lastSlotRef = useRef<number>(0);
+  const unsyncedCountRef = useRef<number>(0);
+  const syncingRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    unsyncedCountRef.current = state?.unsyncedCount ?? 0;
+  }, [state?.unsyncedCount]);
 
   const loadState = useCallback(
     async (targetWeek = weekNum) => {
@@ -204,21 +210,29 @@ export default function MentorClient() {
     };
   }, [authenticated, state?.realtimeEnabled, weekNum, loadState]);
 
-  // Optional 15s automatic Google Sheet batch sync while enabled
+  // Batched 15s automatic Google Sheet sync while enabled (uses refs so live check-ins never reset the timer)
   useEffect(() => {
     if (!authenticated || !autoSync || !state?.sheetsConfigured) return;
     const timer = setInterval(async () => {
-      if ((state?.unsyncedCount || 0) > 0) {
+      if (unsyncedCountRef.current <= 0 || syncingRef.current) return;
+      syncingRef.current = true;
+      setSyncing(true);
+      try {
         await fetch("/api/mentor/sync", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ weekNum }),
         });
-        loadState(weekNum);
+        await loadState(weekNum);
+      } catch {
+        // Retry on next 15s tick or session close
+      } finally {
+        syncingRef.current = false;
+        setSyncing(false);
       }
     }, 15000);
     return () => clearInterval(timer);
-  }, [authenticated, autoSync, state?.sheetsConfigured, state?.unsyncedCount, weekNum, loadState]);
+  }, [authenticated, autoSync, state?.sheetsConfigured, weekNum, loadState]);
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -252,10 +266,21 @@ export default function MentorClient() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ weekNum, isOpen }),
       });
+      const data = await res.json();
       if (!res.ok) {
-        const d = await res.json();
-        setBannerMsg({ type: "err", text: d.error || "Failed to update session." });
+        setBannerMsg({ type: "err", text: data.error || "Failed to update session." });
       } else {
+        if (!isOpen && data.syncError) {
+          setBannerMsg({
+            type: "err",
+            text: `Session closed, but auto-sync failed: ${data.syncError}. Click Sync Sheet to retry.`,
+          });
+        } else if (!isOpen && data.autoSynced) {
+          setBannerMsg({
+            type: "ok",
+            text: `Session closed & auto-synced ${data.syncedCount} Week ${weekNum} checkmarks to Attendance Tracker.`,
+          });
+        }
         await loadState(weekNum);
       }
     } finally {
@@ -277,6 +302,8 @@ export default function MentorClient() {
   }
 
   async function handleSyncSheet() {
+    if (syncingRef.current) return;
+    syncingRef.current = true;
     setSyncing(true);
     setBannerMsg(null);
     try {
@@ -301,6 +328,7 @@ export default function MentorClient() {
       }
       await loadState(weekNum);
     } finally {
+      syncingRef.current = false;
       setSyncing(false);
     }
   }
@@ -510,7 +538,7 @@ export default function MentorClient() {
                     checked={autoSync}
                     onChange={(e) => setAutoSync(e.target.checked)}
                   />
-                  Auto-Sync
+                  Auto-Sync (15s)
                 </label>
               )}
 

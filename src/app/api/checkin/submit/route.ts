@@ -1,8 +1,9 @@
 import crypto from "crypto";
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { getQrSecret, isHttpsRequest } from "@/lib/mentor-auth";
 import { verifyQrOrPin } from "@/lib/qr-token";
-import { getActiveOpenSession, recordStudentCheckIn } from "@/lib/store";
+import { isSheetsConfigured } from "@/lib/sheets-sync";
+import { autoSyncWeekIfDue, getActiveOpenSession, recordStudentCheckIn } from "@/lib/store";
 
 const DEVICE_COOKIE_PREFIX = "gdg_dev_id";
 
@@ -72,6 +73,16 @@ export async function POST(req: NextRequest) {
         { error: result.message, code: result.code },
         { status: result.status }
       );
+    }
+
+    if (!result.alreadyCheckedIn && isSheetsConfigured()) {
+      after(async () => {
+        try {
+          await autoSyncWeekIfDue(weekNum);
+        } catch (err) {
+          console.error("[auto-sync] check-in background sync failed:", err);
+        }
+      });
     }
 
     const res = NextResponse.json({

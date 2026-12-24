@@ -619,10 +619,24 @@ export async function getMentorWeekState(weekNum: number): Promise<MentorWeekSta
   };
 }
 
+export const AUTO_SYNC_INTERVAL_MS = 15_000;
+const localLastAutoSyncMs = new Map<number, number>();
+
 export async function syncWeekAttendance(weekNum: number) {
   const state = await getMentorWeekState(weekNum);
   const presentStudents = state.students.filter((s) => s.present);
   const result = await syncWeekToGoogleSheet(weekNum, presentStudents);
+
+  if (result.configured) {
+    if (isSupabaseConfigured()) {
+      await getSupabaseAdmin()
+        .from("sessions")
+        .update({ updated_at: new Date().toISOString() })
+        .eq("week_num", weekNum);
+    } else {
+      localLastAutoSyncMs.set(weekNum, Date.now());
+    }
+  }
 
   if (result.configured && result.syncedStudentIds.length > 0) {
     const syncedSet = new Set(result.syncedStudentIds);
@@ -647,4 +661,70 @@ export async function syncWeekAttendance(weekNum: number) {
     }
   }
   return result;
+}
+
+/**
+ * Throttled batched Google Sheets sync safe for concurrent check-in spikes.
+ * Uses an atomic Postgres row update on sessions.updated_at so at most one
+ * serverless invocation per week hits the Google Sheets API every ~15 seconds.
+ */
+export async function autoSyncWeekIfDue(
+  weekNum: number,
+  options?: { force?: boolean }
+): Promise<{
+  configured: boolean;
+  skipped: boolean;
+  syncedCount: number;
+  reason?: string;
+}> {
+  if (!isSheetsConfigured()) {
+    return { configured: false, skipped: true, syncedCount: 0, reason: "not_configured" };
+  }
+
+  const nowMs = Date.now();
+  const force = Boolean(options?.force);
+
+  if (!isSupabaseConfigured()) {
+    const st = readLocalState();
+    const hasUnsynced = st.logs.some((l) => l.weekNum === weekNum && !l.syncedToSheet);
+    if (!hasUnsynced) {
+      return { configured: true, skipped: true, syncedCount: 0, reason: "no_unsynced" };
+    }
+    const lastMs = localLastAutoSyncMs.get(weekNum) ?? 0;
+    if (!force && nowMs - lastMs < AUTO_SYNC_INTERVAL_MS) {
+      return { configured: true, skipped: true, syncedCount: 0, reason: "throttled" };
+    }
+    localLastAutoSyncMs.set(weekNum, nowMs);
+    const res = await syncWeekAttendance(weekNum);
+    return { configured: res.configured, skipped: false, syncedCount: res.syncedCount };
+  }
+
+  const sb = getSupabaseAdmin();
+  const { data: unsyncedRows, error: checkErr } = await sb
+    .from("attendance_logs")
+    .select("id")
+    .eq("week_num", weekNum)
+    .eq("synced_to_sheet", false)
+    .limit(1);
+  if (checkErr) throw checkErr;
+  if (!unsyncedRows || unsyncedRows.length === 0) {
+    return { configured: true, skipped: true, syncedCount: 0, reason: "no_unsynced" };
+  }
+
+  if (!force) {
+    const cutoffIso = new Date(nowMs - AUTO_SYNC_INTERVAL_MS).toISOString();
+    const { data: claimed, error: claimErr } = await sb
+      .from("sessions")
+      .update({ updated_at: new Date(nowMs).toISOString() })
+      .eq("week_num", weekNum)
+      .or(`updated_at.is.null,updated_at.lte.${cutoffIso}`)
+      .select("week_num");
+    if (claimErr) throw claimErr;
+    if (!claimed || claimed.length === 0) {
+      return { configured: true, skipped: true, syncedCount: 0, reason: "throttled" };
+    }
+  }
+
+  const res = await syncWeekAttendance(weekNum);
+  return { configured: res.configured, skipped: false, syncedCount: res.syncedCount };
 }

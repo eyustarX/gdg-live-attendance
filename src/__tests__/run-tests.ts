@@ -8,6 +8,7 @@ import { mintQrPayload, QR_SLOT_SECONDS, verifyQrOrPin } from "../lib/qr-token";
 import { getQrSecret, signMentorSession, verifyMentorToken } from "../lib/mentor-auth";
 import {
   addUnlistedStudent,
+  autoSyncWeekIfDue,
   getMentorWeekState,
   lookupStudent,
   recordStudentCheckIn,
@@ -186,11 +187,17 @@ async function run() {
     // Week 1 preserves all 77 seeded check-ins from Attendance Tracker
     const stateW1 = await getMentorWeekState(1);
     assert.equal(stateW1.students.filter((s) => s.present).length, 77);
+
+    // autoSyncWeekIfDue safely skips when Google Sheets credentials are unset
+    const autoSyncRes = await autoSyncWeekIfDue(2);
+    assert.equal(autoSyncRes.configured, false);
+    assert.equal(autoSyncRes.skipped, true);
+    assert.equal(autoSyncRes.reason, "not_configured");
   } finally {
     if (fs.existsSync(localStateFile)) fs.unlinkSync(localStateFile);
   }
 
-  console.log("All 156 roster, QR token, PIN, auth, and store integration assertions passed!");
+  console.log("All 156 roster, QR token, PIN, auth, auto-sync, and store integration assertions passed!");
 }
 
 run().catch((err) => {
