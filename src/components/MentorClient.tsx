@@ -20,6 +20,9 @@ import {
   FileSpreadsheet,
   ArrowLeft,
   Lock,
+  CalendarDays,
+  ChevronDown,
+  AlertCircle,
 } from "lucide-react";
 
 interface SessionRec {
@@ -86,7 +89,11 @@ export default function MentorClient() {
   const [pinInput, setPinInput] = useState("");
   const [loginError, setLoginError] = useState("");
 
-  const [weekNum, setWeekNum] = useState(2);
+  const [weekNum, setWeekNum] = useState<number | null>(null);
+  const [showWeekPicker, setShowWeekPicker] = useState(false);
+  const [confirmOpenWeek, setConfirmOpenWeek] = useState<number | null>(null);
+  const [sessionsList, setSessionsList] = useState<SessionRec[]>([]);
+  const [loadingSessions, setLoadingSessions] = useState(false);
   const [state, setState] = useState<MentorState | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState("");
   const [secondsLeft, setSecondsLeft] = useState(20);
@@ -120,7 +127,7 @@ export default function MentorClient() {
   }, [state?.unsyncedCount]);
 
   const loadState = useCallback(
-    async (targetWeek = weekNum) => {
+    async (targetWeek: number) => {
       try {
         const res = await fetch(`/api/mentor/state?week=${targetWeek}`, {
           cache: "no-store",
@@ -132,14 +139,34 @@ export default function MentorClient() {
         if (!res.ok) return;
         const data = (await res.json()) as MentorState;
         setState(data);
+        setSessionsList(data.sessions || []);
         setSecondsLeft(Math.max(1, Math.ceil(data.qr.remainingMs / 1000)));
         lastSlotRef.current = data.qr.slot;
       } catch {
         // Retry on next interval
       }
     },
-    [weekNum]
+    []
   );
+
+  // Fetch the 11-week session list right after sign-in so mentors must actively pick a week
+  const loadSessionsOnly = useCallback(async () => {
+    setLoadingSessions(true);
+    try {
+      const res = await fetch("/api/mentor/state?week=1", { cache: "no-store" });
+      if (res.status === 401) {
+        setAuthenticated(false);
+        return;
+      }
+      if (!res.ok) return;
+      const data = (await res.json()) as MentorState;
+      setSessionsList(data.sessions || []);
+    } catch {
+      // Allow retry from picker
+    } finally {
+      setLoadingSessions(false);
+    }
+  }, []);
 
   useEffect(() => {
     fetch("/api/mentor/login")
@@ -152,12 +179,16 @@ export default function MentorClient() {
 
   useEffect(() => {
     if (!authenticated) return;
+    if (weekNum === null) {
+      loadSessionsOnly();
+      return;
+    }
     loadState(weekNum);
-  }, [authenticated, weekNum, loadState]);
+  }, [authenticated, weekNum, loadState, loadSessionsOnly]);
 
   // Render QR code whenever rotating checkInQuery changes
   useEffect(() => {
-    if (!state?.qr?.checkInQuery) return;
+    if (!state?.qr?.checkInQuery || weekNum === null) return;
     const origin = window.location.origin;
     const fullUrl = `${origin}/checkin?${state.qr.checkInQuery}`;
     QRCode.toDataURL(fullUrl, {
@@ -165,11 +196,11 @@ export default function MentorClient() {
       margin: 2,
       color: { dark: "#0F172A", light: "#FFFFFF" },
     }).then(setQrDataUrl);
-  }, [state?.qr?.checkInQuery]);
+  }, [state?.qr?.checkInQuery, weekNum]);
 
   // Countdown + auto-refresh QR slot every 20s and poll state every 4s while live
   useEffect(() => {
-    if (!authenticated) return;
+    if (!authenticated || weekNum === null) return;
     const tick = setInterval(() => {
       setSecondsLeft((prev) => {
         if (prev <= 1) {
@@ -192,7 +223,7 @@ export default function MentorClient() {
 
   // Optional Supabase Realtime Broadcast subscription for instant live updates
   useEffect(() => {
-    if (!authenticated || !state?.realtimeEnabled) return;
+    if (!authenticated || weekNum === null || !state?.realtimeEnabled) return;
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if (!url || !anon) return;
@@ -208,11 +239,11 @@ export default function MentorClient() {
     return () => {
       client.removeChannel(channel);
     };
-  }, [authenticated, state?.realtimeEnabled, weekNum, loadState]);
+  }, [authenticated, weekNum, state?.realtimeEnabled, loadState]);
 
   // Batched 15s automatic Google Sheet sync while enabled (uses refs so live check-ins never reset the timer)
   useEffect(() => {
-    if (!authenticated || !autoSync || !state?.sheetsConfigured) return;
+    if (!authenticated || weekNum === null || !autoSync || !state?.sheetsConfigured) return;
     const timer = setInterval(async () => {
       if (unsyncedCountRef.current <= 0 || syncingRef.current) return;
       syncingRef.current = true;
@@ -247,6 +278,10 @@ export default function MentorClient() {
       setLoginError(d.error || "Invalid PIN");
       return;
     }
+    setWeekNum(null);
+    setState(null);
+    setShowWeekPicker(false);
+    setConfirmOpenWeek(null);
     setAuthenticated(true);
     setPinInput("");
   }
@@ -254,17 +289,33 @@ export default function MentorClient() {
   async function handleLogout() {
     await fetch("/api/mentor/login", { method: "DELETE" });
     setAuthenticated(false);
+    setWeekNum(null);
+    setShowWeekPicker(false);
+    setConfirmOpenWeek(null);
     setState(null);
   }
 
-  async function handleToggleSession(isOpen: boolean) {
+  function handleSelectWeek(nextWeek: number) {
+    setBannerMsg(null);
+    setQrDataUrl("");
+    setWeekNum(nextWeek);
+    setShowWeekPicker(false);
+    setConfirmOpenWeek(null);
+  }
+
+  async function handleToggleSession(isOpen: boolean, targetWeek = weekNum) {
+    if (targetWeek === null) {
+      setShowWeekPicker(true);
+      return;
+    }
     setTogglingSession(true);
     setBannerMsg(null);
+    setConfirmOpenWeek(null);
     try {
       const res = await fetch("/api/mentor/session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ weekNum, isOpen }),
+        body: JSON.stringify({ weekNum: targetWeek, isOpen }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -278,10 +329,10 @@ export default function MentorClient() {
         } else if (!isOpen && data.autoSynced) {
           setBannerMsg({
             type: "ok",
-            text: `Session closed & auto-synced ${data.syncedCount} Week ${weekNum} checkmarks to Attendance Tracker.`,
+            text: `Session closed & auto-synced ${data.syncedCount} Week ${targetWeek} checkmarks to Attendance Tracker.`,
           });
         }
-        await loadState(weekNum);
+        await loadState(targetWeek);
       }
     } finally {
       setTogglingSession(false);
@@ -289,6 +340,7 @@ export default function MentorClient() {
   }
 
   async function handleManualToggle(student: StudentRow) {
+    if (weekNum === null) return;
     await fetch("/api/mentor/attendance", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -302,7 +354,7 @@ export default function MentorClient() {
   }
 
   async function handleSyncSheet() {
-    if (syncingRef.current) return;
+    if (weekNum === null || syncingRef.current) return;
     syncingRef.current = true;
     setSyncing(true);
     setBannerMsg(null);
@@ -335,6 +387,7 @@ export default function MentorClient() {
 
   async function handleAddStudent(e: React.FormEvent) {
     e.preventDefault();
+    if (weekNum === null) return;
     setAddingStudent(true);
     setBannerMsg(null);
     try {
@@ -373,7 +426,9 @@ export default function MentorClient() {
     }
   }
 
-  const activeSession = state?.sessions.find((s) => s.weekNum === weekNum);
+  const allSessions = state?.sessions?.length ? state.sessions : sessionsList;
+  const activeSession = weekNum !== null ? allSessions.find((s) => s.weekNum === weekNum) : undefined;
+  const liveSessions = allSessions.filter((s) => s.isOpen);
   const totalStudents = state?.students.length || 0;
   const totalPresent = state?.students.filter((s) => s.present).length || 0;
 
@@ -465,15 +520,119 @@ export default function MentorClient() {
     );
   }
 
+  if (weekNum === null) {
+    return (
+      <main className="flex-1 flex flex-col bg-[#F8FAFD] text-[#202124]">
+        <GoogleBar />
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-8">
+          <div className="w-full max-w-4xl bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+            <div className="p-6 sm:p-8 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#1A73E8] uppercase tracking-wider">
+                    <GoogleDots />
+                    <span>GDG on Campus · AASTU — Mentor Console</span>
+                  </div>
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-2.5">
+                    <CalendarDays className="w-7 h-7 text-[#1A73E8]" />
+                    Choose Today&apos;s Week
+                  </h1>
+                  <p className="text-sm text-slate-600">
+                    Select the exact week before opening check-in so attendance records go into the right column.
+                  </p>
+                </div>
+                <button
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
+                >
+                  <LogOut className="w-4 h-4" /> Sign Out
+                </button>
+              </div>
+
+              {liveSessions.length > 0 && (
+                <div className="rounded-2xl bg-[#E6F4EA] border border-[#34A853]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm text-[#137333]">
+                  <span className="font-semibold">
+                    Currently LIVE:{" "}
+                    {liveSessions.map((s) => `Week ${s.weekNum} (${s.topic})`).join(", ")}
+                  </span>
+                  <button
+                    onClick={() => handleSelectWeek(liveSessions[0].weekNum)}
+                    className="px-3 py-1 rounded-lg bg-[#1E8E3E] hover:bg-[#137333] text-white text-xs font-bold"
+                  >
+                    Open Week {liveSessions[0].weekNum}
+                  </button>
+                </div>
+              )}
+
+              {loadingSessions && allSessions.length === 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <div key={i} className="h-24 rounded-2xl bg-slate-100 animate-pulse" />
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {allSessions.map((s) => (
+                    <button
+                      key={s.weekNum}
+                      type="button"
+                      onClick={() => handleSelectWeek(s.weekNum)}
+                      className={`group text-left rounded-2xl border-2 p-4 transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#4285F4] ${
+                        s.isOpen
+                          ? "border-[#1E8E3E] bg-[#E6F4EA]/70 hover:bg-[#E6F4EA]"
+                          : "border-slate-200 bg-white hover:border-[#1A73E8] hover:bg-[#E8F0FE]/40"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span
+                          className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold tracking-wide ${
+                            s.isOpen
+                              ? "bg-[#1E8E3E] text-white"
+                              : "bg-[#E8F0FE] text-[#1A73E8] group-hover:bg-[#1A73E8] group-hover:text-white"
+                          }`}
+                        >
+                          WEEK {s.weekNum}
+                        </span>
+                        {s.isOpen && (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#137333]">
+                            <span className="w-2 h-2 rounded-full bg-[#1E8E3E] animate-pulse" />
+                            LIVE
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-sm font-bold text-slate-900 leading-snug">{s.topic}</p>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {allSessions.length === 0 && !loadingSessions && (
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 flex items-center justify-between text-sm text-amber-900">
+                  <span>Could not load weeks from the server.</span>
+                  <button
+                    onClick={loadSessionsOnly}
+                    className="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold"
+                  >
+                    Retry
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="flex-1 bg-[#F8FAFD] p-4 sm:p-6">
       <div className="max-w-7xl mx-auto space-y-5">
         {/* Top Bar */}
         <header className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
           <GoogleBar />
-          <div className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-xs text-slate-600">
+          <div className="p-4 sm:p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
                 <GoogleDots />
                 <span className="font-bold text-slate-800">GDG on Campus · AASTU — Mentor Console</span>
                 <span>·</span>
@@ -481,83 +640,131 @@ export default function MentorClient() {
                   {state?.mode === "supabase" ? "Live Database" : "Local Demo Mode"}
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <select
-                  value={weekNum}
-                  onChange={(e) => setWeekNum(Number(e.target.value))}
-                  className="bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3 py-1.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#4285F4]"
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={() => setShowAddModal(true)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-bold shadow-xs"
                 >
-                  {(state?.sessions || []).map((s) => (
-                    <option key={s.weekNum} value={s.weekNum}>
-                      Week {s.weekNum}: {s.topic} {s.isOpen ? " (LIVE)" : ""}
-                    </option>
-                  ))}
-                </select>
+                  <UserPlus className="w-4 h-4" /> Add Unlisted Student
+                </button>
+
+                <button
+                  onClick={handleSyncSheet}
+                  disabled={syncing}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#E6F4EA] hover:bg-[#CEEAD6] text-[#137333] border border-[#34A853]/30 text-xs font-bold disabled:opacity-50"
+                >
+                  <FileSpreadsheet className="w-4 h-4" />
+                  {syncing ? "Saving..." : `Sync Sheet (${state?.unsyncedCount ?? 0} pending)`}
+                </button>
+
+                {state?.sheetsConfigured && (
+                  <label className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={autoSync}
+                      onChange={(e) => setAutoSync(e.target.checked)}
+                    />
+                    Auto-Sync (15s)
+                  </label>
+                )}
+
+                <button
+                  onClick={() => setProjectorMode((p) => !p)}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
+                  title="Toggle Projector View"
+                >
+                  {projectorMode ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                  {projectorMode ? "Exit Projector" : "Projector QR"}
+                </button>
+
+                <button
+                  onClick={handleLogout}
+                  className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600"
+                  title="Sign Out"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* High-Visibility Active Week Bar */}
+            <div
+              className={`rounded-2xl border-2 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-4 ${
+                activeSession?.isOpen
+                  ? "border-[#1E8E3E] bg-[#E6F4EA]/70"
+                  : "border-[#1A73E8]/40 bg-[#E8F0FE]/60"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setShowWeekPicker(true)}
+                className="group flex flex-wrap items-center gap-3 text-left focus:outline-none"
+                title="Click to switch week"
+              >
+                <span
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm sm:text-base font-extrabold tracking-wide text-white shadow-xs ${
+                    activeSession?.isOpen ? "bg-[#1E8E3E]" : "bg-[#1A73E8]"
+                  }`}
+                >
+                  <CalendarDays className="w-4 h-4" />
+                  WEEK {weekNum}
+                </span>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-base sm:text-lg font-extrabold text-slate-900">
+                      {activeSession?.topic || "Loading topic..."}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase ${
+                        activeSession?.isOpen
+                          ? "bg-[#1E8E3E]/15 text-[#137333]"
+                          : "bg-slate-200/80 text-slate-700"
+                      }`}
+                    >
+                      {activeSession?.isOpen ? (
+                        <>
+                          <span className="w-2 h-2 rounded-full bg-[#1E8E3E] animate-pulse" />
+                          LIVE
+                        </>
+                      ) : (
+                        "Paused"
+                      )}
+                    </span>
+                  </div>
+                  <p className="text-xs font-semibold text-[#1A73E8] group-hover:underline inline-flex items-center gap-1 mt-0.5">
+                    Click to switch week <ChevronDown className="w-3.5 h-3.5" />
+                  </p>
+                </div>
+              </button>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setShowWeekPicker(true)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold shadow-xs"
+                >
+                  <CalendarDays className="w-4 h-4 text-[#1A73E8]" /> Switch Week
+                </button>
 
                 {activeSession?.isOpen ? (
                   <button
                     onClick={() => handleToggleSession(false)}
                     disabled={togglingSession}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#D93025] hover:bg-[#B31412] text-white text-xs font-bold shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#D93025] hover:bg-[#B31412] text-white text-xs sm:text-sm font-bold shadow-xs disabled:opacity-50"
                   >
-                    <Square className="w-3.5 h-3.5" /> Close Session
+                    <Square className="w-4 h-4" /> Close Week {weekNum} Session
                   </button>
                 ) : (
                   <button
-                    onClick={() => handleToggleSession(true)}
+                    onClick={() => setConfirmOpenWeek(weekNum)}
                     disabled={togglingSession}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#1E8E3E] hover:bg-[#137333] text-white text-xs font-bold shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1E8E3E] hover:bg-[#137333] text-white text-xs sm:text-sm font-bold shadow-xs disabled:opacity-50"
                   >
-                    <Play className="w-3.5 h-3.5" /> Open Check-In
+                    <Play className="w-4 h-4" /> Open Week {weekNum} Check-In
                   </button>
                 )}
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                onClick={() => setShowAddModal(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-bold shadow-xs"
-              >
-                <UserPlus className="w-4 h-4" /> Add Unlisted Student
-              </button>
-
-              <button
-                onClick={handleSyncSheet}
-                disabled={syncing}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#E6F4EA] hover:bg-[#CEEAD6] text-[#137333] border border-[#34A853]/30 text-xs font-bold disabled:opacity-50"
-              >
-                <FileSpreadsheet className="w-4 h-4" />
-                {syncing ? "Saving..." : `Sync Sheet (${state?.unsyncedCount ?? 0} pending)`}
-              </button>
-
-              {state?.sheetsConfigured && (
-                <label className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={autoSync}
-                    onChange={(e) => setAutoSync(e.target.checked)}
-                  />
-                  Auto-Sync (15s)
-                </label>
-              )}
-
-              <button
-                onClick={() => setProjectorMode((p) => !p)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
-                title="Toggle Projector View"
-              >
-                {projectorMode ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-                {projectorMode ? "Exit Projector" : "Projector QR"}
-              </button>
-
-              <button
-                onClick={handleLogout}
-                className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600"
-                title="Sign Out"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
             </div>
           </div>
         </header>
@@ -584,15 +791,21 @@ export default function MentorClient() {
               projectorMode ? "max-w-2xl mx-auto w-full py-10" : "lg:col-span-5"
             }`}
           >
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800">
-                <QrCode className="w-3.5 h-3.5 text-blue-600" />
+            <div className="space-y-2 w-full">
+              <div
+                className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-extrabold tracking-wide ${
+                  activeSession?.isOpen
+                    ? "bg-[#1E8E3E] text-white"
+                    : "bg-[#E8F0FE] text-[#1A73E8] border border-[#1A73E8]/30"
+                }`}
+              >
+                <QrCode className="w-4 h-4" />
                 WEEK {weekNum} · {activeSession?.topic}
               </div>
               <p className="text-xs text-slate-500">
                 {activeSession?.isOpen
                   ? "Scan with your phone camera or the /checkin QR scanner"
-                  : "Session paused — click Open Check-In above to accept scans"}
+                  : `Session paused — click Open Week ${weekNum} Check-In above to accept scans`}
               </p>
             </div>
 
@@ -822,6 +1035,126 @@ export default function MentorClient() {
           </section>
         )}
       </div>
+
+      {/* Switch Week Modal */}
+      {showWeekPicker && (
+        <div className="fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                  <CalendarDays className="w-5 h-5 text-[#1A73E8]" />
+                  Select Week
+                </h2>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  Choose which week&apos;s QR code and attendance list to manage.
+                </p>
+              </div>
+              <button
+                onClick={() => setShowWeekPicker(false)}
+                className="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {allSessions.map((s) => {
+                const isSelected = s.weekNum === weekNum;
+                return (
+                  <button
+                    key={s.weekNum}
+                    type="button"
+                    onClick={() => handleSelectWeek(s.weekNum)}
+                    className={`text-left rounded-2xl border-2 p-3.5 transition-all hover:shadow-sm ${
+                      isSelected
+                        ? "border-[#1A73E8] bg-[#E8F0FE]"
+                        : s.isOpen
+                          ? "border-[#1E8E3E] bg-[#E6F4EA]/70 hover:bg-[#E6F4EA]"
+                          : "border-slate-200 bg-white hover:border-[#1A73E8]/60 hover:bg-slate-50"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span
+                        className={`px-2 py-0.5 rounded-lg text-xs font-extrabold ${
+                          isSelected
+                            ? "bg-[#1A73E8] text-white"
+                            : s.isOpen
+                              ? "bg-[#1E8E3E] text-white"
+                              : "bg-slate-100 text-slate-800"
+                        }`}
+                      >
+                        WEEK {s.weekNum}
+                      </span>
+                      {s.isOpen && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#137333]">
+                          <span className="w-2 h-2 rounded-full bg-[#1E8E3E] animate-pulse" />
+                          LIVE
+                        </span>
+                      )}
+                      {isSelected && !s.isOpen && (
+                        <span className="text-[11px] font-bold text-[#1A73E8]">Current</span>
+                      )}
+                    </div>
+                    <p className="text-sm font-bold text-slate-900 leading-snug">{s.topic}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Confirm Open Check-In Modal (prevents opening the wrong week by accident) */}
+      {confirmOpenWeek !== null && (
+        <div className="fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
+            <div className="flex items-start gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-[#E6F4EA] text-[#1E8E3E] flex items-center justify-center shrink-0">
+                <AlertCircle className="w-6 h-6" />
+              </div>
+              <div>
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  Confirm Check-In Week
+                </h2>
+                <p className="text-sm text-slate-600 mt-1">
+                  Students who scan the QR code or enter the PIN will be marked present in:
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border-2 border-[#1E8E3E]/40 bg-[#E6F4EA]/70 p-4 text-center">
+              <span className="inline-block px-3 py-1 rounded-lg bg-[#1E8E3E] text-white text-xs font-extrabold tracking-wide mb-2">
+                WEEK {confirmOpenWeek}
+              </span>
+              <p className="text-lg font-extrabold text-slate-900">
+                {allSessions.find((s) => s.weekNum === confirmOpenWeek)?.topic}
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmOpenWeek(null);
+                  setShowWeekPicker(true);
+                }}
+                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-bold"
+              >
+                Choose Different Week
+              </button>
+              <button
+                type="button"
+                disabled={togglingSession}
+                onClick={() => handleToggleSession(true, confirmOpenWeek)}
+                className="flex-1 px-4 py-2.5 rounded-xl bg-[#1E8E3E] hover:bg-[#137333] text-white text-sm font-bold disabled:opacity-50"
+              >
+                {togglingSession ? "Opening..." : `Open Week ${confirmOpenWeek}`}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Add Unlisted / Walk-in Student Modal */}
       {showAddModal && (
