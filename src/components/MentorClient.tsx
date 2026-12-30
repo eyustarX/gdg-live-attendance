@@ -192,11 +192,26 @@ export default function MentorClient() {
     const origin = window.location.origin;
     const fullUrl = `${origin}/checkin?${state.qr.checkInQuery}`;
     QRCode.toDataURL(fullUrl, {
-      width: 360,
+      width: 720,
       margin: 2,
       color: { dark: "#0F172A", light: "#FFFFFF" },
     }).then(setQrDataUrl);
   }, [state?.qr?.checkInQuery, weekNum]);
+
+  // Lock page scroll & allow Esc to exit full-screen Projector QR mode
+  useEffect(() => {
+    if (!projectorMode) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setProjectorMode(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [projectorMode]);
 
   // Countdown + auto-refresh QR slot every 20s and poll state every 4s while live
   useEffect(() => {
@@ -784,13 +799,9 @@ export default function MentorClient() {
           </div>
         )}
 
-        {/* Projector QR + Live Totals */}
-        <section className={`grid gap-5 ${projectorMode ? "grid-cols-1" : "lg:grid-cols-12"}`}>
-          <div
-            className={`bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col items-center text-center justify-between ${
-              projectorMode ? "max-w-2xl mx-auto w-full py-10" : "lg:col-span-5"
-            }`}
-          >
+        {/* QR Card + Live Totals */}
+        <section className="grid gap-5 lg:grid-cols-12">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col items-center text-center justify-between lg:col-span-5">
             <div className="space-y-2 w-full">
               <div
                 className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-extrabold tracking-wide ${
@@ -814,9 +825,9 @@ export default function MentorClient() {
                 <img
                   src={qrDataUrl}
                   alt="Live Rotating Attendance QR Code"
-                  className={`rounded-xl border-4 ${
+                  className={`w-60 h-60 rounded-xl border-4 ${
                     activeSession?.isOpen ? "border-emerald-500" : "border-slate-300 opacity-60"
-                  } ${projectorMode ? "w-80 h-80" : "w-60 h-60"}`}
+                  }`}
                 />
               ) : (
                 <div className="w-60 h-60 rounded-xl bg-slate-100 animate-pulse" />
@@ -847,8 +858,7 @@ export default function MentorClient() {
           </div>
 
           {/* Live Group Progress & Recent Check-ins */}
-          {!projectorMode && (
-            <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-5">
               <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
@@ -921,12 +931,10 @@ export default function MentorClient() {
                 )}
               </div>
             </div>
-          )}
         </section>
 
         {/* Full Cohort Table with Manual Overrides */}
-        {!projectorMode && (
-          <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div className="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative">
@@ -1033,12 +1041,125 @@ export default function MentorClient() {
               </table>
             </div>
           </section>
-        )}
       </div>
+
+      {/* Full-Screen No-Scroll Projector QR Overlay */}
+      {projectorMode && (
+        <div className="fixed inset-0 z-50 h-[100dvh] w-screen overflow-hidden flex flex-col bg-white text-slate-900">
+          <GoogleBar />
+
+          <div className="shrink-0 px-4 sm:px-6 py-3 border-b border-slate-200 flex items-center justify-between gap-3 bg-[#F8FAFD]">
+            <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+              <span
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-sm font-extrabold tracking-wide text-white shrink-0 ${
+                  activeSession?.isOpen ? "bg-[#1E8E3E]" : "bg-[#1A73E8]"
+                }`}
+              >
+                <QrCode className="w-4 h-4" />
+                WEEK {weekNum}
+              </span>
+              <span className="text-sm sm:text-lg font-extrabold text-slate-900 truncate">
+                {activeSession?.topic}
+              </span>
+              <span
+                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase shrink-0 ${
+                  activeSession?.isOpen
+                    ? "bg-[#E6F4EA] text-[#137333]"
+                    : "bg-slate-200 text-slate-700"
+                }`}
+              >
+                {activeSession?.isOpen ? (
+                  <>
+                    <span className="w-2 h-2 rounded-full bg-[#1E8E3E] animate-pulse" />
+                    LIVE
+                  </>
+                ) : (
+                  "Paused"
+                )}
+              </span>
+              <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shrink-0">
+                {totalPresent} / {totalStudents} checked in
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              {activeSession?.isOpen ? (
+                <button
+                  type="button"
+                  onClick={() => handleToggleSession(false)}
+                  disabled={togglingSession}
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D93025] hover:bg-[#B31412] text-white text-xs font-bold disabled:opacity-50"
+                >
+                  <Square className="w-3.5 h-3.5" /> Close Session
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmOpenWeek(weekNum)}
+                  disabled={togglingSession}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E8E3E] hover:bg-[#137333] text-white text-xs font-bold disabled:opacity-50"
+                >
+                  <Play className="w-3.5 h-3.5" /> Open Check-In
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setProjectorMode(false)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-xs"
+              >
+                <Minimize2 className="w-4 h-4" /> Exit
+              </button>
+            </div>
+          </div>
+
+          <div className="flex-1 min-h-0 flex flex-col items-center justify-center px-4 py-3 gap-3 sm:gap-4 text-center">
+            {qrDataUrl ? (
+              <img
+                src={qrDataUrl}
+                alt={`Week ${weekNum} Live Attendance QR Code`}
+                className={`h-[min(62dvh,80vw,540px)] w-[min(62dvh,80vw,540px)] aspect-square object-contain rounded-2xl border-[6px] bg-white shadow-sm ${
+                  activeSession?.isOpen ? "border-[#1E8E3E]" : "border-slate-300 opacity-60"
+                }`}
+              />
+            ) : (
+              <div className="h-[min(62dvh,80vw,540px)] w-[min(62dvh,80vw,540px)] rounded-2xl bg-slate-100 animate-pulse" />
+            )}
+
+            <div className="w-full max-w-md space-y-2 shrink-0">
+              <div className="bg-slate-900 text-white rounded-2xl py-2.5 px-5 flex items-center justify-between gap-4 shadow-sm">
+                <span className="text-xs sm:text-sm font-semibold text-slate-300 shrink-0">
+                  6-Digit Backup PIN
+                </span>
+                <span className="text-2xl sm:text-4xl font-mono font-extrabold tracking-[0.2em] text-amber-300">
+                  {state?.qr?.pin || "------"}
+                </span>
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex justify-between text-xs text-slate-600 font-medium">
+                  <span>
+                    {activeSession?.isOpen
+                      ? "Scan at /checkin · Rotates every 20s"
+                      : "Session paused — click Open Check-In above"}
+                  </span>
+                  <span className="font-mono font-bold text-slate-800">{secondsLeft}s</span>
+                </div>
+                <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-[#1A73E8] transition-all duration-500"
+                    style={{ width: `${Math.min(100, (secondsLeft / 20) * 100)}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Switch Week Modal */}
       {showWeekPicker && (
-        <div className="fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-[60]">
           <div className="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -1107,7 +1228,7 @@ export default function MentorClient() {
 
       {/* Confirm Open Check-In Modal (prevents opening the wrong week by accident) */}
       {confirmOpenWeek !== null && (
-        <div className="fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-[60]">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
             <div className="flex items-start gap-3">
               <div className="w-11 h-11 rounded-2xl bg-[#E6F4EA] text-[#1E8E3E] flex items-center justify-center shrink-0">
